@@ -79,3 +79,7 @@ SehirAsistani.Api/appsettings.json
 *.user
 *.userosscache
 *.sln.iml
+
+# Visual Studio
+.vs/
+*.user
