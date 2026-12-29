@@ -1,65 +1,59 @@
-# Şehir Asistanım - Dijital Belediye Talep ve Şikayet Platformu
+# Şehir Asistanım – Backend
 
-## Geliştirme Ekibi
-- Elif Eryıldırım  
-- Umut Güven Uslu  
-- Fatma Buse Özmen  
+The ASP.NET Core API of Şehir Asistanım ("My City Assistant"), a map-based platform where citizens report problems in their city and the municipality follows them up. The web app is in [SehirAsistanim-Frontend](https://github.com/UmutGuvenUslu/SehirAsistanim-Frontend).
 
-## Proje Tanımı
-Vatandaş-belediye etkileşimini dijitalleştiren harita tabanlı şikayet ve talep platformu. Geleneksel bildirim kanallarının aksine:
+<img src="images/sikayet.png" width="760" alt="A reported issue opened on the map in the web app" />
 
-- Konumsal veriye dayalı
-- Şeffaf ve takip edilebilir
-- Çok katmanlı şikayet yönetimi
+<sub>The interface is in Turkish. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</sub>
 
-## Hedefler
-### Kısa Vadeli
-- Harita tabanlı bildirim sistemi
-- Dijital sorun takibi
-- SMS/E-posta bildirimleri
+## Features
 
-### Uzun Vadeli
-- STK ve kriz yönetim entegrasyonu
-- Veri analitiği ile aksiyon planlama
+- Registration with an email verification code, and sign-in with JWT
+- Reports with a location, category, photo and status: under review, resolved or rejected
+- Confirmation of a report by other citizens, once per person
+- A sentiment score for each report, calculated from a Turkish word list
+- Management of municipal departments, report categories and users
+- Email notification when a report is resolved
 
-## Teknik Altyapı
-- **Harita Servisi**: OpenLayers, GeoJSON  
-- **Frontend**: React  
-- **Backend**: ASP.NET Core WEB API  
-- **Veritabanı**: PostgreSQL + PostGIS  
-- **Güvenlik**: JWT token  
+## Architecture
 
-## Kullanıcı Profilleri
-- Vatandaşlar  
-- Belediye Birimleri  
-- Birim Amiri  
+| Project | Responsibility |
+| :--- | :--- |
+| `SehirAsistani.Api` | Controllers, authentication and startup |
+| `SehirAsistanim.Domain` | Entities, DTOs, enums and interfaces |
+| `SehirAsistanim.Infrastructure` | Services, generic repository and Unit of Work |
+| `SehirAsistanim.Persistence` | EF Core `DbContext` |
 
-## Katma Değerler
-- Operasyonel verimlilik  
-- Vatandaş katılımında artış  
-- Zaman ve maliyet tasarrufu  
+## Tech stack
 
-## Yenilikçi Yönler
-- Harita üzerinden direkt bildirim  
-- Topluluk oylaması ile önceliklendirme  
-- Çok katmanlı şikayet yönetimi  
+.NET 8, ASP.NET Core Web API, Entity Framework Core, PostgreSQL, JWT, BCrypt, Swagger, Docker
 
-## Gelecek Planları
-- Mobil uygulama dönüşümü  
-- Veri analiz raporları  
-- AFAD ve STK entegrasyonu  
+## Configuration
 
+The repository does not include an `appsettings.json`. Provide these values with user secrets or environment variables:
 
+| Key | Description |
+| :--- | :--- |
+| `ConnectionStrings:DefaultConnection` | PostgreSQL connection string. `DATABASE_URL` is used instead if it is set |
+| `JwtSettings:Key`, `Issuer`, `Audience`, `ExpiresInMinutes` | Token settings |
+| `Smtp:Host`, `Port`, `EnableSsl`, `UserName`, `Password` | Email server |
 
-## Ekran Görüntüleri
-#### Giriş Ekranı
-![Uygulama Giriş Ekranı](images/login.png)
-#### Kayıt Ekranı
-![Uygulama Kayıt Ekranı](images/register.png)
-#### Ana Sayfa
-![Uygulama Ana Sayfa](images/mainpage.png)
-#### Şikayet Görüntüsü
-![Uygulama Şikayet Görüntüsü](images/sikayet.png)
-#### Mobil Görüntüleri
-![Uygulama Mobil Görüntüleri](images/mobile1.png)
-![Uygulama Mobil Görüntüleri](images/mobile2.png)
+There are no migrations in the repository, so the database schema has to be created separately.
+
+## Getting started
+
+You need the .NET 8 SDK and PostgreSQL.
+
+```bash
+git clone https://github.com/UmutGuvenUslu/SehirAsistani-Backend.git
+cd SehirAsistani-Backend
+dotnet run --project SehirAsistani.Api --launch-profile https
+```
+
+Swagger opens at `https://localhost:7272/swagger` in the development environment. Requests from a browser are accepted from `http://localhost:5173`, the default address of the web app.
+
+## Team
+
+- Elif Eryıldırım
+- Umut Güven Uslu
+- Fatma Buse Özmen
